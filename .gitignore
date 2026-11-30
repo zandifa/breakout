@@ -5,7 +5,7 @@ out/
 .kotlin
 .idea/
 project11.iml
-acm.jar!
+!acm.jar
 .classpath
 .factorypath
 .project
