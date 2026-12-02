@@ -1,4 +1,4 @@
- public enum states {READY,RUNNING,GAME_OVER}
+ public enum states {READY,RUNNING,GAME_OVER,Victory,Paused}
 
 
 

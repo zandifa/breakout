@@ -10,10 +10,10 @@
     private int lives = constant_numbers.total_lives;
     private int score = 0;
 
-    private volatile states state = states.READY;
+    private   states state = states.READY;
 
-    private volatile boolean movingLeft;
-    private volatile boolean movingRight;
+    private  boolean movingLeft;
+    private  boolean movingRight;
 
     public cotrollers(view canvas, bricks[][] bricks) {
 
@@ -143,7 +143,7 @@
         ball.setY(paddle.getY() - constant_numbers.d_ball);
     }
 
-    // Brick collision
+
     private void handleBricks() {
 
         for (int r = 0; r < 5; r++) {
@@ -156,30 +156,27 @@
                     continue;
                 }
 
-                // Ball position and size
+
                 double bx = ball.getX();
                 double by = ball.getY();
 
                 double bd = constant_numbers.d_ball;
 
-                // Brick position and size
                 double rx = brick.getX();
                 double ry = brick.getY();
 
                 double rw = constant_numbers.width_break;
                 double rh = constant_numbers.height_break;
 
-                // Overlap in X direction
                 double overlapX =
                         Math.min(bx + bd, rx + rw)
                         - Math.max(bx, rx);
 
-                // Overlap in Y direction
                 double overlapY =
                         Math.min(by + bd, ry + rh)
                         - Math.max(by, ry);
 
-                // Collision
+
                 if (overlapX > 0 && overlapY > 0) {
 
                     score += brick.hit();
