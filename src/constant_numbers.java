@@ -21,6 +21,15 @@ public class constant_numbers {
    //lives
     public static final int total_lives = 3;
 
+    //bricks
+    public static final int width_break = 85;
+    public static final int height_break = 25;
+    public static final int ini_bricks_x = 39;
+    public static final int ini_bricks_y = 60;
+    public static final int point_hit = 100;
+    public static final int fasele_bricks = 6;
+
+
 
 
 }

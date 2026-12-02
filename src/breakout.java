@@ -7,11 +7,30 @@ public class breakout extends GraphicsProgram {
     private view canvas;
     private cotrollers controller;
 
+    private bricks[][] bricks;
+
     public void init() {
+
         window();
 
-        canvas = new view(getGCanvas());
-        controller = new cotrollers(canvas);
+
+        bricks = new bricks [5][8];
+
+        for (int r = 0; r < 5; r++) {
+
+            for (int c = 0; c < 8; c++) {
+
+                int x = 39 + c * 91;
+                int y = 60 + r * 31;
+
+                bricks[r][c] = new bricks(x, y);
+            }
+        }
+
+
+        canvas = new view(getGCanvas(), bricks);
+
+        controller = new cotrollers(canvas, bricks);
 
         addKeyListeners();
     }
@@ -21,8 +40,11 @@ public class breakout extends GraphicsProgram {
     }
 
     public void run() {
+
         while (true) {
+
             controller.tick();
+
             pause(17);
         }
     }

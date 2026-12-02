@@ -1,5 +1,5 @@
  public class ball{
-    private static double x_ball;
+    private  double x_ball;
     private double y_ball;
     private double Vy;
     private double Vx;
@@ -39,10 +39,14 @@
     public void setVy(double vy) { this.Vy = vy; }
     public void setY(double y) { this.y_ball = y; }
 
+
     public double getX() { return x_ball; }
     public double getY() { return y_ball; }
     public double getVx() { return Vx; }
     public double getVy() { return Vy; }
+    public  void setX(double x){
+        x_ball = x;
+    }
 
 
 }
