@@ -1,26 +1,63 @@
-import acm.graphics.*;
+ import acm.graphics.*;
 import acm.program.GraphicsProgram;
+import java.awt.event.KeyEvent;
 
- public class breakout extends GraphicsProgram {
+public class breakout extends GraphicsProgram {
 
-     private GRect shekl_paddle;
-     private Paddle paddle;
-     public void init() {
-         window();
-         sakht_paddle();
-     }
-     private void window() {
+    private view canvas;
+    private cotrollers controller;
 
-         setSize(constant_numbers.width, constant_numbers.height);
-     }
-     private void sakht_paddle(){
-         paddle=new Paddle();
-         shekl_paddle=new GRect(paddle.getX(),paddle.getY(),constant_numbers.paddle_width,constant_numbers.paddle_height);
-         shekl_paddle.setFilled(true);
-         add(shekl_paddle);
-     }
+    public void init() {
+        window();
 
-     public static void main(String[] args){
-         new breakout().start(args);
-     }
- }
+        canvas = new view(getGCanvas());
+        controller = new cotrollers(canvas);
+
+        addKeyListeners();
+    }
+
+    private void window() {
+        setSize(constant_numbers.width, constant_numbers.height);
+    }
+
+    public void run() {
+        while (true) {
+            controller.tick();
+            pause(17);
+        }
+    }
+
+    public void keyPressed(KeyEvent e) {
+
+        if (e.getKeyCode() == KeyEvent.VK_LEFT) {
+            controller.setMovingLeft(true);
+        }
+
+        if (e.getKeyCode() == KeyEvent.VK_RIGHT) {
+            controller.setMovingRight(true);
+        }
+
+        if (e.getKeyCode() == KeyEvent.VK_SPACE) {
+            controller.amade();
+        }
+
+        if (e.getKeyCode() == KeyEvent.VK_R) {
+            controller.reset();
+        }
+    }
+
+    public void keyReleased(KeyEvent e) {
+
+        if (e.getKeyCode() == KeyEvent.VK_LEFT) {
+            controller.setMovingLeft(false);
+        }
+
+        if (e.getKeyCode() == KeyEvent.VK_RIGHT) {
+            controller.setMovingRight(false);
+        }
+    }
+
+    public static void main(String[] args) {
+        new breakout().start(args);
+    }
+}

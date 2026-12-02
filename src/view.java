@@ -11,6 +11,7 @@ public class view {
         shekl_paddle = new GRect(constant_numbers.paddle_width, constant_numbers.paddle_height);
         shekl_ball = new GOval(constant_numbers.d_ball,constant_numbers.d_ball);
         shekl_ball.setColor(Color.pink );
+        shekl_ball.setFilled(true);
         canvas.add(shekl_ball);
         canvas.add(shekl_paddle);
 

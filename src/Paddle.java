@@ -24,7 +24,7 @@ public class Paddle {
 
     }
     public int getHeight(){
-        return constant_numbers.paddle_width;
+        return constant_numbers.paddle_height;
     }
     public void reset() {
         x_left_paddle = constant_numbers.x_start_paddle;
