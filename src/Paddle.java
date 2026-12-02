@@ -1,30 +1,33 @@
 public class Paddle {
-
-    public static final int paddle_width = 100;
-    public static final int paddle_height = 15;
-    private static final int Y_top_paddle = 545;//چون از یالا سمت چپ مختصات شزوع میشه ثسمت پایینی پدل محتضاتش ۵۶۰ بالاشم که ۵۴۵
-    private static int x_start_paddle =110; //نقطه شروع پدل برای
-    private static final int x_min = 0;
-    private static final int x_max=700;
-    private static final int speed = 8;
-
-    public void moveleft(){
-        x_start_paddle -= speed;
-        if (x_start_paddle<x_min) {//برای رد نشدن پدل از چپ
-            x_start_paddle=x_min;
+    private  static int x_left_paddle = constant_numbers.x_start_paddle;
+    public void moveLeft(){
+        x_left_paddle -= constant_numbers.speed_paddle;
+        if (x_left_paddle<constant_numbers.x_min) {//برای رد نشدن پدل از چپ
+            x_left_paddle=constant_numbers.x_min;
         }
     }
-    public void moveright(){//برای رد نشدن پدل از راست
-        x_start_paddle += speed;
-        if(x_start_paddle>x_max){
-            x_start_paddle=x_max;
+    public void moveRight(){//برای رد نشدن پدل از راست
+        x_left_paddle += constant_numbers.speed_paddle;
+        if(x_left_paddle>constant_numbers.x_max){
+            x_left_paddle=constant_numbers.x_max;
         }
     }
 
-    public static int getX () {
-        return x_start_paddle;
+    public  static int getX () {
+        return x_left_paddle;
     }
     public static int getY(){
-        return  Y_top_paddle;//ثابت
+        return  constant_numbers.Y_top_paddle;//ثابت
+    }
+    public static int getWidth(){
+        return constant_numbers.paddle_width;
+
+    }
+    public int getHeight(){
+        return constant_numbers.paddle_width;
+    }
+    public void reset() {
+        x_left_paddle = constant_numbers.x_start_paddle;
     }
 }
+
